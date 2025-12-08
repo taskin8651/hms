@@ -9,16 +9,8 @@
     <div class="card-body">
         <form method="POST" action="{{ route("admin.patients.store") }}" enctype="multipart/form-data">
             @csrf
-            <div class="form-group">
-                <label class="required" for="patient_uid">{{ trans('cruds.patient.fields.patient_uid') }}</label>
-                <input class="form-control {{ $errors->has('patient_uid') ? 'is-invalid' : '' }}" type="text" name="patient_uid" id="patient_uid" value="{{ old('patient_uid', '') }}" required>
-                @if($errors->has('patient_uid'))
-                    <div class="invalid-feedback">
-                        {{ $errors->first('patient_uid') }}
-                    </div>
-                @endif
-                <span class="help-block">{{ trans('cruds.patient.fields.patient_uid_helper') }}</span>
-            </div>
+           <input type="hidden" name="patient_uid">
+
             <div class="form-group">
                 <label for="first_name">{{ trans('cruds.patient.fields.first_name') }}</label>
                 <input class="form-control {{ $errors->has('first_name') ? 'is-invalid' : '' }}" type="text" name="first_name" id="first_name" value="{{ old('first_name', '') }}">

@@ -72,4 +72,17 @@ class Patient extends Model implements HasMedia
     {
         $this->attributes['dob'] = $value ? Carbon::createFromFormat(config('panel.date_format'), $value)->format('Y-m-d') : null;
     }
+
+    protected static function boot()
+{
+    parent::boot();
+
+    static::creating(function ($model) {
+        $last = Patient::withTrashed()->orderBy('id', 'desc')->first();
+        $next = $last ? $last->id + 1 : 1;
+
+        $model->patient_uid = 'PAT-' . str_pad($next, 6, '0', STR_PAD_LEFT);
+    });
+}
+
 }

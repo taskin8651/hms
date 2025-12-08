@@ -23,13 +23,13 @@ class Appointment extends Model
     ];
 
     public const STATUS_SELECT = [
-        'Pending'   => 'pending',
-        'Confirmed' => 'confirmed',
-        'Cancelled' => 'cancelled',
-        'Completed' => 'completed',
+        'pending'   => 'pending',
+        'confirmed' => 'confirmed',
+        'cancelled' => 'cancelled',
+        'completed' => 'completed',
     ];
 
-    protected $fillable = [
+    protected $fillable = [ 
         'patient_id',
         'doctor_id',
         'appointment_date',

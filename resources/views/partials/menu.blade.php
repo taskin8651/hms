@@ -136,10 +136,8 @@
                             </a>
                         </li>
                     @endcan
-                </ul>
-            </li>
-        @endcan
-        @can('opd_visit_access')
+
+                     @can('opd_visit_access')
             <li class="c-sidebar-nav-item">
                 <a href="{{ route("admin.opd-visits.index") }}" class="c-sidebar-nav-link {{ request()->is("admin/opd-visits") || request()->is("admin/opd-visits/*") ? "c-active" : "" }}">
                     <i class="fa-fw fas fa-cogs c-sidebar-nav-icon">
@@ -149,6 +147,10 @@
                 </a>
             </li>
         @endcan
+                </ul>
+            </li>
+        @endcan
+       
         @can('prescription_module_access')
             <li class="c-sidebar-nav-dropdown {{ request()->is("admin/prescriptions*") ? "c-show" : "" }} {{ request()->is("admin/prescription-medicines*") ? "c-show" : "" }}">
                 <a class="c-sidebar-nav-dropdown-toggle" href="#">

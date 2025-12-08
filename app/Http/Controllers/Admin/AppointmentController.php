@@ -10,6 +10,7 @@ use App\Http\Requests\UpdateAppointmentRequest;
 use App\Models\Appointment;
 use App\Models\Doctor;
 use App\Models\Patient;
+use App\Models\OpdVisit;
 use Gate;
 use Illuminate\Http\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -58,12 +59,38 @@ class AppointmentController extends Controller
         return view('admin.appointments.edit', compact('appointment', 'doctors', 'patients'));
     }
 
-    public function update(UpdateAppointmentRequest $request, Appointment $appointment)
-    {
-        $appointment->update($request->all());
+  public function update(UpdateAppointmentRequest $request, Appointment $appointment)
+{
+    // 1. OLD STATUS STORE
+    $oldStatus = $appointment->status;
 
-        return redirect()->route('admin.appointments.index');
+    // 2. UPDATE APPOINTMENT
+    $appointment->update($request->all());
+
+    // 3. WHEN APPOINTMENT IS CONFIRMED → CREATE OPD VISIT
+    if ($request->status == 'confirmed' && $oldStatus != 'confirmed') {
+
+        // correct date + time format
+        $visitDate = now()->format(config('panel.date_format').' '.config('panel.time_format'));
+
+        $opd = OpdVisit::create([
+            'appointment_id' => $appointment->id,
+            'patient_id'     => $appointment->patient_id,
+            'doctor_id'      => $appointment->doctor_id,
+            'visit_date'     => $visitDate,
+            'symptoms'       => null,
+            'diagnosis'      => null,
+            'vitals'         => null,
+            'notes'          => null,
+            'followup_date'  => null,
+        ]);
+
+        // dd($opd);
     }
+
+    return redirect()->route('admin.appointments.index');
+}
+
 
     public function show(Appointment $appointment)
     {

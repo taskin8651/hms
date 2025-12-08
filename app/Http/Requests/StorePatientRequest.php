@@ -18,8 +18,7 @@ class StorePatientRequest extends FormRequest
     {
         return [
             'patient_uid' => [
-                'string',
-                'required',
+                
                 'unique:patients',
             ],
             'first_name' => [
