@@ -62,7 +62,9 @@
                                 {{ $appointment->id ?? '' }}
                             </td>
                             <td>
-                                {{ $appointment->patient->patient_uid ?? '' }}
+                                {{ $appointment->patient->patient_uid ?? '' }} <br>
+                                {{ $appointment->patient->first_name ?? '' }} {{ $appointment->patient->last_name ?? '' }}
+
                             </td>
                             <td>
                                 {{ $appointment->doctor->name ?? '' }}

@@ -31,12 +31,26 @@ class PrescriptionController extends Controller
     {
         abort_if(Gate::denies('prescription_create'), Response::HTTP_FORBIDDEN, '403 Forbidden');
 
-        $visits = OpdVisit::pluck('visit_date', 'id')->prepend(trans('global.pleaseSelect'), '');
+$visits = OpdVisit::with('patient')
+    ->get()
+    ->mapWithKeys(function ($visit) {
+
+        $patient      = $visit->patient;
+        $patientName  = $patient->first_name ?? 'No Patient';
+        $patientUid   = $patient->patient_uid ?? 'No UID';
+        $visitDate    = $visit->visit_date;
+
+        return [
+            $visit->id => $patientUid . ' — ' . $patientName . ' — ' . $visitDate
+        ];
+    })
+    ->prepend(trans('global.pleaseSelect'), '');
+
 
         $doctors = Doctor::pluck('name', 'id')->prepend(trans('global.pleaseSelect'), '');
 
         return view('admin.prescriptions.create', compact('doctors', 'visits'));
-    }
+    } 
 
     public function store(StorePrescriptionRequest $request)
     {

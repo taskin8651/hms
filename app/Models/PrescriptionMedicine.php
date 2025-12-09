@@ -21,15 +21,16 @@ class PrescriptionMedicine extends Model
     ];
 
     protected $fillable = [
-        'medicine_name',
-        'dose',
-        'frequency',
-        'duration',
-        'instructions',
         'prescription_id',
+        'medicines_json', // JSON column
         'created_at',
         'updated_at',
         'deleted_at',
+    ];
+
+    // Important: JSON cast
+    protected $casts = [
+        'medicines_json' => 'array',
     ];
 
     protected function serializeDate(DateTimeInterface $date)

@@ -19,7 +19,7 @@
                 @if($errors->has('visit'))
                     <div class="invalid-feedback">
                         {{ $errors->first('visit') }}
-                    </div>
+                    </div> 
                 @endif
                 <span class="help-block">{{ trans('cruds.prescription.fields.visit_helper') }}</span>
             </div>

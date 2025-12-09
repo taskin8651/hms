@@ -1,87 +1,124 @@
 @extends('layouts.admin')
-@section('content')
 
+@section('content')
 <div class="card">
     <div class="card-header">
-        {{ trans('global.create') }} {{ trans('cruds.prescriptionMedicine.title_singular') }}
+        Add Prescription Medicines
     </div>
 
     <div class="card-body">
-        <form method="POST" action="{{ route("admin.prescription-medicines.store") }}" enctype="multipart/form-data">
+
+        <form method="POST" action="{{ route('admin.prescription-medicines.store') }}">
             @csrf
+
+            {{-- Prescription --}}
             <div class="form-group">
-                <label for="prescription_id">{{ trans('cruds.prescriptionMedicine.fields.prescription') }}</label>
-                <select class="form-control select2 {{ $errors->has('prescription') ? 'is-invalid' : '' }}" name="prescription_id" id="prescription_id">
+                <label for="prescription_id">Prescription *</label>
+                <select name="prescription_id" class="form-control" required>
                     @foreach($prescriptions as $id => $entry)
-                        <option value="{{ $id }}" {{ old('prescription_id') == $id ? 'selected' : '' }}>{{ $entry }}</option>
+                        <option value="{{ $id }}">{{ $entry }}</option>
                     @endforeach
                 </select>
-                @if($errors->has('prescription'))
-                    <div class="invalid-feedback">
-                        {{ $errors->first('prescription') }}
+            </div>
+
+            <hr>
+
+            <h4>Medicines</h4>
+
+            <div id="medicine-wrapper">
+
+                <div class="medicine-group border p-3 mb-3">
+                    <div class="form-group">
+                        <label>Medicine Name *</label>
+                        <input type="text" name="medicines[0][medicine_name]" class="form-control" required>
                     </div>
-                @endif
-                <span class="help-block">{{ trans('cruds.prescriptionMedicine.fields.prescription_helper') }}</span>
-            </div>
-            <div class="form-group">
-                <label for="medicine_name">{{ trans('cruds.prescriptionMedicine.fields.medicine_name') }}</label>
-                <input class="form-control {{ $errors->has('medicine_name') ? 'is-invalid' : '' }}" type="text" name="medicine_name" id="medicine_name" value="{{ old('medicine_name', '') }}">
-                @if($errors->has('medicine_name'))
-                    <div class="invalid-feedback">
-                        {{ $errors->first('medicine_name') }}
+
+                    <div class="form-group">
+                        <label>Dose</label>
+                        <input type="text" name="medicines[0][dose]" class="form-control">
                     </div>
-                @endif
-                <span class="help-block">{{ trans('cruds.prescriptionMedicine.fields.medicine_name_helper') }}</span>
-            </div>
-            <div class="form-group">
-                <label for="dose">{{ trans('cruds.prescriptionMedicine.fields.dose') }}</label>
-                <input class="form-control {{ $errors->has('dose') ? 'is-invalid' : '' }}" type="text" name="dose" id="dose" value="{{ old('dose', '') }}">
-                @if($errors->has('dose'))
-                    <div class="invalid-feedback">
-                        {{ $errors->first('dose') }}
+
+                    <div class="form-group">
+                        <label>Frequency</label>
+                        <input type="text" name="medicines[0][frequency]" class="form-control">
                     </div>
-                @endif
-                <span class="help-block">{{ trans('cruds.prescriptionMedicine.fields.dose_helper') }}</span>
-            </div>
-            <div class="form-group">
-                <label for="frequency">{{ trans('cruds.prescriptionMedicine.fields.frequency') }}</label>
-                <input class="form-control {{ $errors->has('frequency') ? 'is-invalid' : '' }}" type="text" name="frequency" id="frequency" value="{{ old('frequency', '') }}">
-                @if($errors->has('frequency'))
-                    <div class="invalid-feedback">
-                        {{ $errors->first('frequency') }}
+
+                    <div class="form-group">
+                        <label>Duration</label>
+                        <input type="text" name="medicines[0][duration]" class="form-control">
                     </div>
-                @endif
-                <span class="help-block">{{ trans('cruds.prescriptionMedicine.fields.frequency_helper') }}</span>
-            </div>
-            <div class="form-group">
-                <label for="duration">{{ trans('cruds.prescriptionMedicine.fields.duration') }}</label>
-                <input class="form-control {{ $errors->has('duration') ? 'is-invalid' : '' }}" type="text" name="duration" id="duration" value="{{ old('duration', '') }}">
-                @if($errors->has('duration'))
-                    <div class="invalid-feedback">
-                        {{ $errors->first('duration') }}
+
+                    <div class="form-group">
+                        <label>Instructions</label>
+                        <textarea name="medicines[0][instructions]" class="form-control"></textarea>
                     </div>
-                @endif
-                <span class="help-block">{{ trans('cruds.prescriptionMedicine.fields.duration_helper') }}</span>
+
+                    <button type="button" class="btn btn-danger remove-medicine">Remove</button>
+                </div>
+
             </div>
-            <div class="form-group">
-                <label for="instructions">{{ trans('cruds.prescriptionMedicine.fields.instructions') }}</label>
-                <textarea class="form-control {{ $errors->has('instructions') ? 'is-invalid' : '' }}" name="instructions" id="instructions">{{ old('instructions') }}</textarea>
-                @if($errors->has('instructions'))
-                    <div class="invalid-feedback">
-                        {{ $errors->first('instructions') }}
-                    </div>
-                @endif
-                <span class="help-block">{{ trans('cruds.prescriptionMedicine.fields.instructions_helper') }}</span>
-            </div>
-            <div class="form-group">
-                <button class="btn btn-danger" type="submit">
-                    {{ trans('global.save') }}
-                </button>
-            </div>
+
+            <button type="button" id="add-medicine" class="btn btn-info">+ Add More Medicine</button>
+
+            <hr>
+
+            <button class="btn btn-primary" type="submit">Save</button>
+
         </form>
     </div>
 </div>
 
+@endsection
 
+@section('scripts')
+<script>
+let index = 1;
 
+document.getElementById('add-medicine').addEventListener('click', function () {
+
+    let wrapper = document.getElementById('medicine-wrapper');
+
+    let html = `
+        <div class="medicine-group border p-3 mb-3">
+
+            <div class="form-group">
+                <label>Medicine Name *</label>
+                <input type="text" name="medicines[${index}][medicine_name]" class="form-control" required>
+            </div>
+
+            <div class="form-group">
+                <label>Dose</label>
+                <input type="text" name="medicines[${index}][dose]" class="form-control">
+            </div>
+
+            <div class="form-group">
+                <label>Frequency</label>
+                <input type="text" name="medicines[${index}][frequency]" class="form-control">
+            </div>
+
+            <div class="form-group">
+                <label>Duration</label>
+                <input type="text" name="medicines[${index}][duration]" class="form-control">
+            </div>
+
+            <div class="form-group">
+                <label>Instructions</label>
+                <textarea name="medicines[${index}][instructions]" class="form-control"></textarea>
+            </div>
+
+            <button type="button" class="btn btn-danger remove-medicine">Remove</button>
+        </div>
+    `;
+
+    wrapper.insertAdjacentHTML('beforeend', html);
+    index++;
+});
+
+// Remove medicine group
+document.addEventListener('click', function (e) {
+    if (e.target.classList.contains('remove-medicine')) {
+        e.target.parentElement.remove();
+    }
+});
+</script>
 @endsection

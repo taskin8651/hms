@@ -53,7 +53,9 @@
                                 {{ $prescription->id ?? '' }}
                             </td>
                             <td>
-                                {{ $prescription->visit->visit_date ?? '' }}
+                                {{ $prescription->visit->patient->patient_uid  ?? '' }} <br>
+                                {{ $prescription->visit->patient->first_name ?? '' }} {{ $prescription->visit->patient->last_name ?? '' }} <br>
+                                {{ $prescription->visit->visit_date ?? '' }} <br>
                             </td>
                             <td>
                                 {{ $prescription->doctor->name ?? '' }}

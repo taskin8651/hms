@@ -71,7 +71,9 @@
                                 {{ $opdVisit->id ?? '' }}
                             </td>
                             <td>
-                                {{ $opdVisit->appointment->appointment_date ?? '' }}
+                                {{ $opdVisit->appointment->appointment_date ?? '' }}<br>
+                                 {{ $opdVisit->patient->first_name ?? '' }} {{ $opdVisit->patient->last_name ?? '' }}
+
                             </td>
                             <td>
                                 {{ $opdVisit->patient->patient_uid ?? '' }}
